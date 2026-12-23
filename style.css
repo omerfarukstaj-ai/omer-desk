@@ -445,3 +445,6 @@ body.light-theme .category-card {
 .featured-tool-action b{margin-left:7px;font-size:17px}
 body.light-theme .featured-tool{background:linear-gradient(110deg,#e7edff,#fff);border-color:#d5dff5}
 @media(max-width:520px){.featured-tool{align-items:flex-start;gap:12px;padding:16px}.featured-tool-action{display:none}}
+
+
+.featured-tool-next { margin-top: 12px; }
