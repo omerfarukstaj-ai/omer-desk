@@ -56,3 +56,7 @@ footer{margin-top:42px;padding-top:20px;border-top:1px solid var(--border);color
 .eyedropper-hint{display:flex;align-items:center;gap:8px;min-height:18px;margin-top:11px;color:#8190aa;font-size:9px}
 .hint-dot{width:6px;height:6px;flex:0 0 6px;border-radius:50%;background:#648cff}
 @media(max-width:520px){.image-eyedropper{padding:15px}.eyedropper-tag{font-size:7px}.eyedropper-title h2{font-size:14px}.photo-upload-zone{min-height:140px}}
+
+/* Fix photo canvas layout: toolbar above image, image fills available width */
+.photo-stage{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start}
+.photo-stage canvas{display:block;flex:0 0 auto;width:100%;max-width:100%;height:auto;max-height:390px;margin:0 auto;object-fit:contain}
