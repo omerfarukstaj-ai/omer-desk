@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0B1020">
   <title>HEX Renk Bulucu | OMER DESK</title>
-  <link rel="stylesheet" href="hex-color.css">
+  <link rel="stylesheet" href="hex-color.css?v=2">
 </head>
 <body>
   <div class="page-shell">
@@ -28,16 +28,26 @@
             <div class="hex-entry"><label for="hexInput">HEX KODU</label><div><span>#</span><input id="hexInput" value="648CFF" maxlength="7" spellcheck="false"><button id="copyHex" type="button">Kopyala</button></div></div>
           </div>
           <section class="image-eyedropper">
-            <div class="eyedropper-heading">
-              <div><span class="eyebrow">FOTOĞRAFTAN RENK SEÇ</span><h2>Damlalık aracı</h2></div>
-              <label class="upload-button" for="photoInput">＋ Fotoğraf yükle</label>
-              <input id="photoInput" type="file" accept="image/*" hidden>
+            <div class="eyedropper-topline">
+              <div class="eyedropper-title">
+                <span class="eyedropper-icon" aria-hidden="true">◉</span>
+                <div><span class="eyedropper-kicker">GÖRSEL ARAÇLARI</span><h2>Fotoğraftan renk seç</h2></div>
+              </div>
+              <span class="eyedropper-tag">PIXEL PICKER</span>
             </div>
-            <p>Bir fotoğraf yükle, ardından renk kodunu almak istediğin noktaya tıkla.</p>
+            <p class="eyedropper-description">Fotoğrafını ekle ve rengini almak istediğin noktaya tıkla. Seçtiğin renk otomatik olarak HEX alanına aktarılır.</p>
+            <label class="photo-upload-zone" for="photoInput" id="photoUploadZone">
+              <span class="upload-cloud" aria-hidden="true">↑</span>
+              <span class="upload-main">Fotoğrafını buraya ekle</span>
+              <span class="upload-sub">JPG, PNG veya WEBP · Bilgisayarından seç</span>
+              <span class="upload-action">＋ Fotoğraf seç</span>
+            </label>
+            <input id="photoInput" type="file" accept="image/*" hidden>
             <div class="photo-stage" id="photoStage" hidden>
+              <div class="photo-stage-bar"><span><i></i> DAMLALIK AKTİF</span><button id="changePhoto" type="button">Fotoğrafı değiştir</button></div>
               <canvas id="photoCanvas" aria-label="Renk seçmek için fotoğrafın üzerinde bir noktaya tıkla"></canvas>
             </div>
-            <div class="eyedropper-hint" id="eyedropperHint">Henüz fotoğraf yüklenmedi.</div>
+            <div class="eyedropper-hint" id="eyedropperHint"><span class="hint-dot"></span>Henüz fotoğraf seçilmedi</div>
           </section>
           <div class="color-preview" id="colorPreview"><span>ÖNİZLEME</span><strong id="previewHex">#648CFF</strong></div>
           <div class="value-grid">
