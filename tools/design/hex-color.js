@@ -87,6 +87,8 @@ document.addEventListener("DOMContentLoaded", () => {
     catch { status.textContent="Kopyalama izni kullanılamadı. Kodu seçip kopyalayabilirsin."; }
   }
 
+  document.getElementById("changePhoto").addEventListener("click", () => photoInput.click());
+
   photoInput.addEventListener("change", () => {
     const file = photoInput.files && photoInput.files[0];
     if (!file) return;
