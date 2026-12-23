@@ -38,6 +38,10 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function loadFile(file) {
+    if (busy) {
+      status.textContent = "İşlem sürerken yeni fotoğraf seçemezsin. Önce işlemin tamamlanmasını bekle.";
+      return;
+    }
     if (!file || !file.type.startsWith("image/")) {
       status.textContent = "Lütfen JPG, PNG veya WEBP gibi bir görsel dosyası seç.";
       return;
@@ -58,7 +62,6 @@ document.addEventListener("DOMContentLoaded", () => {
     fileInfo.textContent = file.name + " · " + (file.size / 1024 / 1024).toFixed(2) + " MB";
     removeButton.disabled = false;
     resetButton.disabled = false;
-    removeButton.disabled = false;
     status.textContent = "Fotoğraf hazır. Arka planı kaldırabilirsin.";
     progressWrap.hidden = true;
   }
@@ -100,6 +103,7 @@ document.addEventListener("DOMContentLoaded", () => {
     busy = true;
     removeButton.disabled = true;
     resetButton.disabled = true;
+    imageInput.disabled = true;
     downloadButton.disabled = true;
     status.textContent = "Yapay zekâ hazırlanıyor. İlk kullanımda modelin indirilmesi biraz sürebilir.";
     setProgress(2, "Model hazırlanıyor...");
@@ -132,6 +136,7 @@ document.addEventListener("DOMContentLoaded", () => {
       status.textContent = "İşlem başarısız oldu. İnternet bağlantını kontrol et ve daha küçük bir fotoğrafla tekrar dene. Ayrıntı: " + (error?.message || "Bilinmeyen hata");
     } finally {
       busy = false;
+      imageInput.disabled = false;
       removeButton.disabled = !selectedFile;
       resetButton.disabled = !selectedFile;
     }
