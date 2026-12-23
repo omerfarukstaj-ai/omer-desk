@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0B1020">
+  <title>HEX Renk Bulucu | OMER DESK</title>
+  <link rel="stylesheet" href="hex-color.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="../../index.html"><span class="brand-mark">O</span> OMER <b>DESK</b></a>
+      <a class="back-link" href="../../index.html">← Ana sayfaya dön</a>
+    </header>
+    <main>
+      <section class="intro">
+        <span class="eyebrow">TASARIM ARAÇLARI</span>
+        <h1>HEX Renk <span>Bulucu</span></h1>
+        <p>Renk seç, HEX kodunu kopyala, RGB ve HSL değerlerini gör ve uyumlu paletler oluştur.</p>
+      </section>
+
+      <section class="color-workspace">
+        <div class="main-card">
+          <div class="section-title"><div><span class="eyebrow">RENK SEÇİCİ</span><h2>Bir renk belirle</h2></div></div>
+          <div class="color-picker-row">
+            <input type="color" id="colorPicker" value="#648CFF" aria-label="Renk seçici">
+            <div class="hex-entry"><label for="hexInput">HEX KODU</label><div><span>#</span><input id="hexInput" value="648CFF" maxlength="7" spellcheck="false"><button id="copyHex" type="button">Kopyala</button></div></div>
+          </div>
+          <div class="color-preview" id="colorPreview"><span>ÖNİZLEME</span><strong id="previewHex">#648CFF</strong></div>
+          <div class="value-grid">
+            <div class="value-card"><span>RGB</span><strong id="rgbValue">100, 140, 255</strong><button data-copy="rgbValue" type="button">Kopyala</button></div>
+            <div class="value-card"><span>HSL</span><strong id="hslValue">225, 100%, 70%</strong><button data-copy="hslValue" type="button">Kopyala</button></div>
+          </div>
+          <div class="palette-heading"><div><span class="eyebrow">RENK UYUMU</span><h2>Otomatik palet</h2></div><button class="small-button" id="shufflePalette" type="button">↻ Yenile</button></div>
+          <div class="palette-grid" id="paletteGrid"></div>
+        </div>
+
+        <aside class="side-card">
+          <span class="eyebrow">KAYITLI RENKLER</span>
+          <h2>Favori paletim</h2>
+          <p>Beğendiğin rengi favorilerine ekle. Tarayıcında saklanır.</p>
+          <button class="primary-button" id="saveColor" type="button">＋ Favorilere ekle</button>
+          <div class="saved-list" id="savedList"></div>
+          <button class="clear-button" id="clearSaved" type="button">Favorileri temizle</button>
+          <div class="contrast-box"><span class="eyebrow">KONTRAST ÖNİZLEMESİ</span><div class="contrast-sample" id="contrastSample"><strong>Örnek metin</strong><small>Renk ve okunabilirlik kontrolü</small></div><div class="contrast-score" id="contrastScore"></div></div>
+          <div class="status" id="status" role="status" aria-live="polite"></div>
+        </aside>
+      </section>
+    </main>
+    <footer>© 2026 OMER DESK · Hızlı, kolay ve güvenli araçlar.</footer>
+  </div>
+  <script src="hex-color.js"></script>
+</body>
+</html>
