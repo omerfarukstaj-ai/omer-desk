@@ -27,6 +27,18 @@
             <input type="color" id="colorPicker" value="#648CFF" aria-label="Renk seçici">
             <div class="hex-entry"><label for="hexInput">HEX KODU</label><div><span>#</span><input id="hexInput" value="648CFF" maxlength="7" spellcheck="false"><button id="copyHex" type="button">Kopyala</button></div></div>
           </div>
+          <section class="image-eyedropper">
+            <div class="eyedropper-heading">
+              <div><span class="eyebrow">FOTOĞRAFTAN RENK SEÇ</span><h2>Damlalık aracı</h2></div>
+              <label class="upload-button" for="photoInput">＋ Fotoğraf yükle</label>
+              <input id="photoInput" type="file" accept="image/*" hidden>
+            </div>
+            <p>Bir fotoğraf yükle, ardından renk kodunu almak istediğin noktaya tıkla.</p>
+            <div class="photo-stage" id="photoStage" hidden>
+              <canvas id="photoCanvas" aria-label="Renk seçmek için fotoğrafın üzerinde bir noktaya tıkla"></canvas>
+            </div>
+            <div class="eyedropper-hint" id="eyedropperHint">Henüz fotoğraf yüklenmedi.</div>
+          </section>
           <div class="color-preview" id="colorPreview"><span>ÖNİZLEME</span><strong id="previewHex">#648CFF</strong></div>
           <div class="value-grid">
             <div class="value-card"><span>RGB</span><strong id="rgbValue">100, 140, 255</strong><button data-copy="rgbValue" type="button">Kopyala</button></div>
