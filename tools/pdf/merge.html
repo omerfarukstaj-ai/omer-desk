@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><meta name="theme-color" content="#0B1020"><title>PDF Birleştirici | OMER DESK</title><link rel="stylesheet" href="merge.css"></head>
+<body><div class="shell">
+<header class="topbar"><a class="brand" href="../../index.html"><span class="mark">O</span> OMER <b>DESK</b></a><a class="back" href="../../index.html">← Ana sayfaya dön</a></header>
+<main><section class="intro"><span class="eyebrow">PDF & BELGELER</span><h1>PDF <span>Birleştirici</span></h1><p>Birden fazla PDF dosyasını tek bir belgede birleştir. Dosyaların sırasını değiştirebilirsin.</p></section>
+<section class="layout"><div class="main-card">
+<label class="dropzone" id="dropzone" for="pdfInput"><span class="upload">↑</span><strong>PDF dosyalarını buraya bırak</strong><span>veya cihazından PDF seç</span><small>Birleştirmek istediğin dosyaları sırayla ekle.</small><input id="pdfInput" type="file" accept="application/pdf,.pdf" multiple hidden></label>
+<div class="list-head"><div><h2>Birleştirilecek PDF'ler</h2><small id="count">Henüz dosya eklenmedi</small></div><button class="link-btn" id="clearButton" disabled>Temizle</button></div>
+<div class="file-list" id="fileList"><div class="empty">Eklediğin PDF dosyaları burada görünecek.</div></div>
+</div>
+<aside class="settings"><span class="eyebrow">BELGE İŞLEMİ</span><h2>PDF'leri birleştir</h2><p>Dosyalar listede göründükleri sırayla birleştirilir. Yukarı ve aşağı oklarıyla sıralamayı değiştirebilirsin.</p>
+<div class="summary"><span>Toplam dosya</span><strong id="summaryCount">0</strong></div>
+<button class="primary" id="mergeButton" disabled>PDF'leri birleştir</button><button class="secondary" id="downloadButton" disabled>↓ Birleşik PDF'yi indir</button>
+<p class="privacy">🔒 PDF dosyaların tarayıcında işlenir. Sunucuya yüklenmez.</p><div class="status" id="status" role="status" aria-live="polite">Başlamak için en az iki PDF ekle.</div></aside></section></main>
+<footer>© 2026 OMER DESK · Hızlı, kolay ve güvenli araçlar.</footer></div>
+<script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script><script src="merge.js"></script></body></html>
