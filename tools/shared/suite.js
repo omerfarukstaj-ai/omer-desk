@@ -13,38 +13,48 @@ async function audio(){inputFiles("audio/*");control('<div class="field"><label>
 async function videoMerge(){
 inputFiles("video/*");
 control('<p class="muted">Videolar seçtiğin sırayla sesleri korunarak birleştirilir. Çıktı WebM formatındadır; işlem boyunca sekmeyi açık tut.</p><div class="field"><label>Çıktı kare hızı</label><select id="vFps"><option>30</option><option>24</option><option>60</option></select></div>');
-$("#suiteFiles").onchange=e=>{loadFiles(e.target.files);preview.textContent=files.length+" video sıraya alındı.";};
 btn("Videoları birleştir (WebM)",async()=>{
 if(!files.length)return;
 const exportButton=actions.lastChild;exportButton.disabled=true;
 let recorder=null,audioContext=null,stream=null,videoUrl=null;
 try{
-say("Videolar birleştiriliyor…");
+say("İlk video hazırlanıyor…");
 const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d"),v=document.createElement("video");
 v.playsInline=true;v.preload="auto";v.muted=false;
-audioContext=new AudioContext();
+const loadVideo=file=>new Promise((resolve,reject)=>{
+v.onloadedmetadata=()=>resolve();
+v.onerror=()=>reject(new Error("Video dosyası okunamadı: "+file.name));
+videoUrl=URL.createObjectURL(file);v.src=videoUrl;v.load();
+});
+audioContext=new (window.AudioContext||window.webkitAudioContext)();
 await audioContext.resume();
 const audioOutput=audioContext.createMediaStreamDestination();
-const audioSource=audioContext.createMediaElementSource(v);
-audioSource.connect(audioOutput);
+const audioSource=audioContext.createMediaElementSource(v);audioSource.connect(audioOutput);
+await loadVideo(files[0]);
+if(!v.videoWidth||!v.videoHeight)throw new Error("İlk videonun çözünürlüğü okunamadı.");
+canvas.width=v.videoWidth;canvas.height=v.videoHeight;
 stream=canvas.captureStream(Number($("#vFps").value));
 audioOutput.stream.getAudioTracks().forEach(track=>stream.addTrack(track));
 const mime=MediaRecorder.isTypeSupported("video/webm;codecs=vp9,opus")?"video/webm;codecs=vp9,opus":"video/webm";
 recorder=new MediaRecorder(stream,{mimeType:mime});
-const chunks=[];
-recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
-const done=new Promise(resolve=>recorder.onstop=resolve);
-recorder.start();
-for(const file of files){
-videoUrl=URL.createObjectURL(file);v.src=videoUrl;
-await new Promise((resolve,reject)=>{v.onloadedmetadata=resolve;v.onerror=()=>reject(new Error("Video dosyası okunamadı: "+file.name));v.load();});
-if(!canvas.width){canvas.width=v.videoWidth;canvas.height=v.videoHeight;}
+const chunks=[];recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+const done=new Promise(resolve=>recorder.onstop=resolve);recorder.start();
+for(let i=0;i<files.length;i++){
+const file=files[i];
+if(i>0){if(videoUrl)URL.revokeObjectURL(videoUrl);await loadVideo(file);}
+say((i+1)+"/"+files.length+" video işleniyor…");
 await v.play();
 await new Promise(resolve=>{
-const draw=()=>{if(v.ended||v.paused){resolve();return;}ctx.fillStyle="#000";ctx.fillRect(0,0,canvas.width,canvas.height);const scale=Math.min(canvas.width/v.videoWidth,canvas.height/v.videoHeight),w=v.videoWidth*scale,h=v.videoHeight*scale;ctx.drawImage(v,(canvas.width-w)/2,(canvas.height-h)/2,w,h);requestAnimationFrame(draw);};
+const draw=()=>{
+if(v.ended||v.paused){resolve();return;}
+ctx.fillStyle="#000";ctx.fillRect(0,0,canvas.width,canvas.height);
+const scale=Math.min(canvas.width/v.videoWidth,canvas.height/v.videoHeight),w=v.videoWidth*scale,h=v.videoHeight*scale;
+ctx.drawImage(v,(canvas.width-w)/2,(canvas.height-h)/2,w,h);
+requestAnimationFrame(draw);
+};
 draw();
 });
-v.pause();URL.revokeObjectURL(videoUrl);videoUrl=null;
+v.pause();
 }
 recorder.stop();await done;
 if(!chunks.length)throw new Error("Video çıktısı boş oluştu.");
@@ -52,7 +62,7 @@ saveBlob(new Blob(chunks,{type:mime}),"omer-desk-birlestirilmis.webm");
 say("Videolar sesleriyle birlikte birleştirildi.");
 }catch(e){
 console.error(e);
-if(recorder&&recorder.state!=="inactive")recorder.stop();
+if(recorder&&recorder.state!=="inactive"){recorder.stop();await new Promise(resolve=>recorder.onstop=resolve);}
 say("Birleştirme başarısız: "+(e.message||"Tarayıcı WebM kaydını desteklemiyor."));
 }finally{
 if(videoUrl)URL.revokeObjectURL(videoUrl);
@@ -62,7 +72,7 @@ exportButton.disabled=!files.length;
 }
 },true);
 actions.lastChild.disabled=true;
-$("#suiteFiles").addEventListener("change",()=>actions.lastChild.disabled=!files.length);
+$("#suiteFiles").addEventListener("change",()=>{loadFiles($("#suiteFiles").files);actions.lastChild.disabled=!files.length;});
 }
 async function gifMaker(){inputFiles("image/*");control('<div class="field"><label>Kare süresi (ms)</label><input id="gDelay" type="number" min="50" max="3000" value="500"></div><div class="field"><label>Genişlik (px)</label><input id="gWidth" type="number" min="100" max="1200" value="600"></div><p class="muted">GIF kodlayıcısı tarayıcıda yüklenir. Çok sayıda veya büyük görsel işlem süresini artırır.</p>');$("#suiteFiles").onchange=e=>{loadFiles(e.target.files);preview.textContent=files.length+" görsel seçildi.";};btn("GIF oluştur ve indir",async()=>{if(!files.length)return;say("GIF kütüphanesi yükleniyor…");try{if(!window.GIF){await new Promise((res,rej)=>{const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/gif.js/0.2.0/gif.js";s.onload=res;s.onerror=rej;document.head.append(s);});}const gif=new GIF({workers:2,quality:10,workerScript:"https://cdnjs.cloudflare.com/ajax/libs/gif.js/0.2.0/gif.worker.js"});for(const f of files){const im=await loadImage(f),c=document.createElement("canvas"),w=Number($("#gWidth").value)||600,h=Math.round(w*im.height/im.width);c.width=w;c.height=h;c.getContext("2d").drawImage(im,0,0,w,h);gif.addFrame(c,{delay:Number($("#gDelay").value)||500});}gif.on("finished",blob=>{saveBlob(blob,"omer-desk-animasyon.gif");say("GIF oluşturuldu.");});gif.on("progress",p=>say("GIF hazırlanıyor: "+Math.round(p*100)+"%"));gif.render();}catch(e){console.error(e);say("GIF kütüphanesi yüklenemedi. İnternet bağlantını kontrol et.");}},true);actions.lastChild.disabled=true;$("#suiteFiles").addEventListener("change",()=>actions.lastChild.disabled=!files.length);}
 async function qrReader(){inputFiles("image/*",false);$("#suiteFiles").onchange=async e=>{loadFiles(e.target.files);if(!files[0])return;try{if(!window.jsQR)await new Promise((res,rej)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js";s.onload=res;s.onerror=rej;document.head.append(s);});const im=await loadImage(files[0]),c=document.createElement("canvas"),scale=Math.min(1,1600/im.width);c.width=Math.round(im.width*scale);c.height=Math.round(im.height*scale);const x=c.getContext("2d");x.drawImage(im,0,0,c.width,c.height);const d=x.getImageData(0,0,c.width,c.height),code=jsQR(d.data,d.width,d.height);preview.innerHTML=code?'<textarea class="suite-output" id="qrText"></textarea>':'<p class="muted">Bu görselde QR kod bulunamadı.</p>';if(code){$("#qrText").value=code.data;control('<p class="muted">QR içeriği bulundu. İstersen panoya kopyala.</p>');btn("İçeriği kopyala",()=>navigator.clipboard.writeText(code.data).then(()=>say("Kopyalandı.")));say("QR kod başarıyla okundu.");}else say("QR kod algılanamadı.");}catch(err){say("QR okuma kütüphanesi yüklenemedi.");}};}
