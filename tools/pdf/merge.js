@@ -15,6 +15,6 @@ document.addEventListener("DOMContentLoaded",()=>{
  try{const {PDFDocument}=window.PDFLib;const output=await PDFDocument.create();for(let i=0;i<files.length;i++){status.textContent="İşleniyor: "+(i+1)+" / "+files.length;const bytes=await files[i].arrayBuffer();const source=await PDFDocument.load(bytes);const pages=await output.copyPages(source,source.getPageIndices());pages.forEach(page=>output.addPage(page));}const bytes=await output.save();mergedBlob=new Blob([bytes],{type:"application/pdf"});status.textContent=files.length+" PDF başarıyla birleştirildi.";download.disabled=false;}
  catch(error){console.error(error);status.textContent="Birleştirme başarısız. Şifre korumalı veya bozuk PDF dosyası olabilir.";}
  finally{busy=false;controls();}});
- download.addEventListener("click",()=>{if(!mergedBlob)return;const url=URL.createObjectURL(mergedBlob);const a=document.createElement("a");a.href=url;a.download="omer-desk-birlesik.pdf";a.click();URL.revokeObjectURL(url);});
+ download.addEventListener("click",()=>{if(!mergedBlob)return;const url=URL.createObjectURL(mergedBlob);const a=document.createElement("a");a.href=url;a.download="omer-desk-birlesik.pdf";a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);});
  controls();
 });
