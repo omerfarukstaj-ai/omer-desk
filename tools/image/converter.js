@@ -1,0 +1,22 @@
+document.addEventListener("DOMContentLoaded",()=>{
+ const input=document.getElementById("files"),drop=document.getElementById("dropzone"),list=document.getElementById("fileList"),count=document.getElementById("count");
+ const clear=document.getElementById("clear"),format=document.getElementById("format"),quality=document.getElementById("quality"),qualityText=document.getElementById("qualityText");
+ const convert=document.getElementById("convert"),download=document.getElementById("download"),status=document.getElementById("status");
+ let files=[],outputs=[];
+ const ext=type=>type==="image/png"?"png":type==="image/webp"?"webp":"jpg";
+ const size=n=>n<1048576?(n/1024).toFixed(0)+" KB":(n/1048576).toFixed(2)+" MB";
+ const escapeHtml=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ function controls(){count.textContent=files.length?files.length+" dosya seçildi":"Henüz dosya seçilmedi";clear.disabled=!files.length;convert.disabled=!files.length;download.disabled=!outputs.length;}
+ function render(){list.innerHTML="";if(!files.length){list.innerHTML='<div class="empty">Dosyaların burada listelenecek.</div>';controls();return;}
+ files.forEach((file,i)=>{const row=document.createElement("div");row.className="file-row";const url=URL.createObjectURL(file);row.innerHTML='<img class="thumb" src="'+url+'" alt=""><div class="meta"><div class="name" title="'+escapeHtml(file.name)+'">'+escapeHtml(file.name)+'</div><div class="sub">'+size(file.size)+'</div><div class="state">'+(file.done?"Dönüştürüldü":"Dönüştürülmeye hazır")+'</div></div><button class="remove" type="button" aria-label="Dosyayı kaldır">×</button>';row.querySelector("button").addEventListener("click",()=>{files.splice(i,1);outputs=[];render();});list.appendChild(row);});controls();}
+ function add(collection){const incoming=Array.from(collection).filter(f=>f.type.startsWith("image/"));if(!incoming.length){status.textContent="Lütfen görsel dosyası seç.";return;}files=files.concat(incoming);outputs=[];status.textContent=incoming.length+" dosya eklendi.";render();input.value="";}
+ input.addEventListener("change",e=>add(e.target.files));["dragenter","dragover"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add("dragover");}));["dragleave","drop"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove("dragover");}));drop.addEventListener("drop",e=>add(e.dataTransfer.files));
+ clear.addEventListener("click",()=>{files=[];outputs=[];status.textContent="";render();});
+ quality.addEventListener("input",()=>qualityText.textContent=quality.value+"%");
+ convert.addEventListener("click",async()=>{if(!files.length)return;convert.disabled=true;download.disabled=true;outputs=[];const mime=format.value,q=Number(quality.value)/100;
+ try{for(let i=0;i<files.length;i++){status.textContent="Dönüştürülüyor: "+(i+1)+" / "+files.length;const bitmap=await createImageBitmap(files[i]);const canvas=document.createElement("canvas");canvas.width=bitmap.width;canvas.height=bitmap.height;const ctx=canvas.getContext("2d");if(mime==="image/jpeg"){ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);}ctx.drawImage(bitmap,0,0);bitmap.close();const blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error("Dönüştürme başarısız.")),mime,q));const name=(files[i].name.replace(/\.[^.]+$/,"")||"fotograf")+"."+ext(mime);outputs.push({name,blob});files[i].done=true;}status.textContent=outputs.length+" dosya "+ext(mime).toUpperCase()+" formatına dönüştürüldü.";render();download.disabled=false;}
+ catch(err){console.error(err);status.textContent="Bir dosya dönüştürülemedi. Farklı bir görselle tekrar dene.";}
+ finally{convert.disabled=!files.length;}});
+ download.addEventListener("click",async()=>{if(!outputs.length)return;if(typeof JSZip==="undefined"){status.textContent="ZIP kütüphanesi yüklenemedi. Sayfayı yenile.";return;}download.disabled=true;status.textContent="ZIP hazırlanıyor...";try{const zip=new JSZip();outputs.forEach(o=>zip.file(o.name,o.blob));const blob=await zip.generateAsync({type:"blob"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="omer-desk-donusturulenler.zip";a.click();URL.revokeObjectURL(url);status.textContent="ZIP indirme işlemi başlatıldı.";}catch(e){status.textContent="ZIP oluşturulamadı.";}finally{download.disabled=false;}});
+ controls();
+});
