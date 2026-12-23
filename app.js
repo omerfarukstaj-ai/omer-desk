@@ -14,6 +14,7 @@ document.addEventListener("DOMContentLoaded", () => {
         "tools/developer/": "developer",
         "tools/calculator/": "calculator",
         "tools/daily/text-tools": "text",
+        "tools/daily/text-to-speech": "text",
         "tools/daily/": "daily"
     };
     const labels = {
