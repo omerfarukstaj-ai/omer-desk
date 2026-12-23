@@ -19,21 +19,21 @@
 
             <div class="menu-title">MENÜ</div>
             <nav class="menu">
-                <a href="#" class="active">⌂ <span>Ana Sayfa</span></a>
-                <a href="#">☆ <span>Favoriler</span></a>
-                <a href="#">◷ <span>Son Kullanılanlar</span></a>
+                <a href="#" class="active" data-view="home">⌂ <span>Ana Sayfa</span></a>
+                <a href="#" data-view="favorites">☆ <span>Favoriler</span></a>
+                <a href="#" data-view="recent">◷ <span>Son Kullanılanlar</span></a>
             </nav>
 
             <div class="menu-title">ARAÇLAR</div>
             <nav class="menu">
-                <a href="#">◈ <span>Tasarım</span></a>
-                <a href="#">▧ <span>Fotoğraf</span></a>
-                <a href="#">▶ <span>Video & Ses</span></a>
-                <a href="#">▤ <span>PDF & Belgeler</span></a>
-                <a href="#">⌘ <span>Geliştirici</span></a>
-                <a href="#">∑ <span>Hesaplayıcılar</span></a>
-                <a href="#">✎ <span>Metin Araçları</span></a>
-                <a href="#">⚙ <span>Günlük Araçlar</span></a>
+                <a href="#" data-category="design">◈ <span>Tasarım</span></a>
+                <a href="#" data-category="image">▧ <span>Fotoğraf</span></a>
+                <a href="#" data-category="video">▶ <span>Video & Ses</span></a>
+                <a href="#" data-category="pdf">▤ <span>PDF & Belgeler</span></a>
+                <a href="#" data-category="developer">⌘ <span>Geliştirici</span></a>
+                <a href="#" data-category="calculator">∑ <span>Hesaplayıcılar</span></a>
+                <a href="#" data-category="text">✎ <span>Metin Araçları</span></a>
+                <a href="#" data-category="daily">⚙ <span>Günlük Araçlar</span></a>
             </nav>
 
             <div class="sidebar-bottom">
@@ -168,6 +168,7 @@
                     </span>
                     <span class="featured-tool-action">Aracı aç <b>→</b></span>
                 </a>
+                <p id="noToolsMessage" class="no-tools-message" hidden>Bu bölümde henüz araç yok.</p>
             </section>
 
             <section class="section">
