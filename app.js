@@ -21,7 +21,7 @@ document.addEventListener("DOMContentLoaded", () => {
         design: "Tasarım", image: "Fotoğraf", video: "Video & Ses", pdf: "PDF & Belgeler",
         developer: "Geliştirici", calculator: "Hesaplayıcılar", text: "Metin Araçları", daily: "Günlük Araçlar"
     };
-    const safeRead = key => { try { return JSON.parse(localStorage.getItem(key) || "[]"); } catch { return []; } };
+    const safeRead = key => { try { const value = JSON.parse(localStorage.getItem(key) || "[]"); return Array.isArray(value) ? value : []; } catch { return []; } };
     const safeWrite = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} };
     let currentView = "home";
     let currentCategory = "";
