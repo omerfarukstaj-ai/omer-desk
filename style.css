@@ -447,4 +447,17 @@ body.light-theme .featured-tool{background:linear-gradient(110deg,#e7edff,#fff);
 @media(max-width:520px){.featured-tool{align-items:flex-start;gap:12px;padding:16px}.featured-tool-action{display:none}}
 
 
-.featured-tool-next { margin-top: 12px; }
+.featured-section {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+.featured-section > a.featured-tool {
+    display: flex !important;
+    width: 100%;
+    flex: 0 0 auto;
+    margin: 0 0 12px;
+}
+.featured-section > a.featured-tool:last-of-type {
+    margin-bottom: 0;
+}
