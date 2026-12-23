@@ -10,6 +10,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const contrastSample = document.getElementById("contrastSample");
   const contrastScore = document.getElementById("contrastScore");
   const status = document.getElementById("status");
+  const photoInput = document.getElementById("photoInput");
+  const photoStage = document.getElementById("photoStage");
+  const photoCanvas = document.getElementById("photoCanvas");
+  const eyedropperHint = document.getElementById("eyedropperHint");
+  const photoContext = photoCanvas.getContext("2d", { willReadFrequently: true });
+  let loadedPhotoUrl = null;
   let currentHex = "#648CFF";
 
   const normalize = value => {
@@ -80,6 +86,52 @@ document.addEventListener("DOMContentLoaded", () => {
     try { await navigator.clipboard.writeText(text);status.textContent=text+" kopyalandı."; }
     catch { status.textContent="Kopyalama izni kullanılamadı. Kodu seçip kopyalayabilirsin."; }
   }
+
+  photoInput.addEventListener("change", () => {
+    const file = photoInput.files && photoInput.files[0];
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+      eyedropperHint.textContent = "Lütfen geçerli bir fotoğraf dosyası seç.";
+      return;
+    }
+    if (loadedPhotoUrl) URL.revokeObjectURL(loadedPhotoUrl);
+    loadedPhotoUrl = URL.createObjectURL(file);
+    const image = new Image();
+    image.onload = () => {
+      photoCanvas.width = image.naturalWidth;
+      photoCanvas.height = image.naturalHeight;
+      photoContext.clearRect(0, 0, photoCanvas.width, photoCanvas.height);
+      photoContext.drawImage(image, 0, 0);
+      photoStage.hidden = false;
+      eyedropperHint.textContent = "Damlalık hazır. Fotoğrafta istediğin noktaya tıkla.";
+      URL.revokeObjectURL(loadedPhotoUrl);
+      loadedPhotoUrl = null;
+    };
+    image.onerror = () => {
+      eyedropperHint.textContent = "Fotoğraf açılamadı. Başka bir dosya dene.";
+      if (loadedPhotoUrl) URL.revokeObjectURL(loadedPhotoUrl);
+      loadedPhotoUrl = null;
+    };
+    image.src = loadedPhotoUrl;
+  });
+
+  photoCanvas.addEventListener("click", event => {
+    const rect = photoCanvas.getBoundingClientRect();
+    const x = Math.max(0, Math.min(photoCanvas.width - 1,
+      Math.floor((event.clientX - rect.left) * photoCanvas.width / rect.width)));
+    const y = Math.max(0, Math.min(photoCanvas.height - 1,
+      Math.floor((event.clientY - rect.top) * photoCanvas.height / rect.height)));
+    try {
+      const pixel = photoContext.getImageData(x, y, 1, 1).data;
+      const hex = "#" + [pixel[0], pixel[1], pixel[2]]
+        .map(value => value.toString(16).padStart(2, "0")).join("").toUpperCase();
+      setColor(hex);
+      eyedropperHint.textContent = "Seçilen renk: " + hex + " · Başka bir noktaya tıklayarak yeniden seçebilirsin.";
+      status.textContent = hex + " fotoğraftan seçildi.";
+    } catch {
+      eyedropperHint.textContent = "Bu fotoğraftan renk okunamadı. Başka bir fotoğraf dene.";
+    }
+  });
 
   picker.addEventListener("input",()=>setColor(picker.value));
   hexInput.addEventListener("input",()=>{
