@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><meta name="theme-color" content="#0B1020">
+<title>Fotoğraf Format Dönüştürücü | OMER DESK</title><link rel="stylesheet" href="converter.css">
+</head>
+<body><div class="shell">
+<header class="topbar"><a class="brand" href="../../index.html"><span class="mark">O</span> OMER <b>DESK</b></a><a class="back" href="../../index.html">← Ana sayfaya dön</a></header>
+<main><section class="intro"><span class="eyebrow">FOTOĞRAF ARAÇLARI</span><h1>Fotoğraf Format <span>Dönüştürücü</span></h1><p>Birden fazla fotoğrafı JPG, PNG veya WEBP formatına dönüştür.</p></section>
+<section class="layout"><div class="main-card">
+<label class="dropzone" id="dropzone" for="files"><span class="upload">↑</span><strong>Fotoğrafları buraya bırak</strong><span>veya cihazından dosya seç</span><small>JPG · PNG · WEBP · BMP · GIF (ilk kare)</small><input id="files" type="file" accept="image/*" multiple hidden></label>
+<div class="list-head"><div><h2>Dönüştürülecek dosyalar</h2><small id="count">Henüz dosya seçilmedi</small></div><button id="clear" class="link-btn" disabled>Temizle</button></div>
+<div id="fileList" class="file-list"><div class="empty">Dosyaların burada listelenecek.</div></div>
+</div>
+<aside class="settings"><span class="eyebrow">ÇIKTI AYARLARI</span><h2>Format seç</h2><label class="field" for="format">Hedef format</label><select id="format"><option value="image/webp">WEBP</option><option value="image/jpeg">JPG</option><option value="image/png">PNG</option></select>
+<div class="quality-row"><label class="field" for="quality">Kalite</label><b id="qualityText">90%</b></div><input id="quality" type="range" min="10" max="100" value="90"><small class="hint">Kalite ayarı JPG ve WEBP formatlarında geçerlidir.</small>
+<button id="convert" class="primary" disabled>Dönüştür</button><button id="download" class="secondary" disabled>↓ Tümünü ZIP olarak indir</button><p class="privacy">🔒 Dosyalar cihazında işlenir, sunucuya yüklenmez.</p><div id="status" class="status" role="status" aria-live="polite"></div>
+</aside></section></main><footer>© 2026 OMER DESK · Hızlı, kolay ve güvenli araçlar.</footer></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script><script src="converter.js"></script></body></html>
