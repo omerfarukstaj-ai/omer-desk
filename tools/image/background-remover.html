@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0B1020">
+  <title>Arka Plan Silici | OMER DESK</title>
+  <link rel="stylesheet" href="background-remover.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="../../index.html"><span class="brand-mark">O</span> OMER <b>DESK</b></a>
+      <a class="back-link" href="../../index.html">← Ana sayfaya dön</a>
+    </header>
+
+    <main>
+      <section class="intro">
+        <span class="eyebrow">FOTOĞRAF ARAÇLARI</span>
+        <h1>Arka Plan <span>Silici</span></h1>
+        <p>Fotoğrafını yükle, yapay zekâ arka planı ayırsın. Şeffaf PNG olarak indir.</p>
+      </section>
+
+      <section class="workspace">
+        <div class="work-card">
+          <label class="dropzone" id="dropzone" for="imageInput">
+            <span class="upload-icon">↑</span>
+            <strong>Bir fotoğraf seç veya buraya bırak</strong>
+            <span>En iyi sonuç için kişinin ya da nesnenin net göründüğü fotoğraflar kullan.</span>
+            <small>JPG, PNG, WEBP · İşlem tarayıcında yapılır</small>
+            <input id="imageInput" type="file" accept="image/*" hidden>
+          </label>
+
+          <div class="preview-grid">
+            <div class="preview-card">
+              <div class="preview-title">ORİJİNAL</div>
+              <div class="preview-area" id="originalArea"><span>Fotoğraf bekleniyor</span></div>
+            </div>
+            <div class="preview-card">
+              <div class="preview-title">ARKA PLANI SİLİNMİŞ</div>
+              <div class="preview-area checkerboard" id="resultArea"><span>Sonuç burada görünecek</span></div>
+            </div>
+          </div>
+          <div class="file-info" id="fileInfo"></div>
+        </div>
+
+        <aside class="settings-card">
+          <span class="eyebrow">YAPAY ZEKÂ</span>
+          <h2>Arka planı kaldır</h2>
+          <p>Görsel işleme cihazında gerçekleşir. Fotoğrafın bir sunucuya gönderilmez.</p>
+          <div class="model-note"><span class="pulse-dot"></span><div><strong>Yerel tarayıcı işlemi</strong><small>İlk kullanımda yapay zekâ modeli indirilir.</small></div></div>
+          <button class="primary-button" id="removeButton" disabled>Arka planı kaldır</button>
+          <button class="secondary-button" id="downloadButton" disabled>↓ Şeffaf PNG indir</button>
+          <button class="quiet-button" id="resetButton" disabled>Yeni fotoğraf seç</button>
+          <div class="progress-wrap" id="progressWrap" hidden>
+            <div class="progress-label"><span id="progressText">Hazırlanıyor...</span><strong id="progressPercent">0%</strong></div>
+            <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+          </div>
+          <div class="status" id="status" role="status" aria-live="polite">Başlamak için bir fotoğraf yükle.</div>
+          <div class="tip"><strong>İpucu</strong><span>Kontrastı yüksek, net ve iyi aydınlatılmış fotoğraflar genellikle daha iyi sonuç verir.</span></div>
+        </aside>
+      </section>
+    </main>
+    <footer>© 2026 OMER DESK · Hızlı, kolay ve güvenli araçlar.</footer>
+  </div>
+  <script type="module" src="background-remover.js"></script>
+</body>
+</html>
