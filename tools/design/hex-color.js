@@ -153,7 +153,16 @@ document.addEventListener("DOMContentLoaded", () => {
     const {h,s,l}=toHsl(rgb(currentHex));setColor(hslToHex((h+137)%360,Math.max(35,s),Math.max(35,Math.min(75,l))));
   });
 
-  function getSaved(){try{return JSON.parse(localStorage.getItem("omerDeskSavedColors")||"[]");}catch{return [];}}
+  function getSaved(){
+    try {
+      const value=JSON.parse(localStorage.getItem("omerDeskSavedColors")||"[]");
+      return Array.isArray(value)?value.filter(item=>typeof item==="string"&&/^#[0-9A-F]{6}$/i.test(item)).slice(0,20):[];
+    } catch { return []; }
+  }
+  function saveSaved(colors){
+    try { localStorage.setItem("omerDeskSavedColors",JSON.stringify(colors)); return true; }
+    catch { status.textContent="Favoriler tarayıcıya kaydedilemedi. Depolama alanını kontrol et."; return false; }
+  }
   function renderSaved(){
     const saved=getSaved();savedList.innerHTML="";
     saved.forEach((hex,index)=>{
@@ -161,15 +170,15 @@ document.addEventListener("DOMContentLoaded", () => {
       row.innerHTML='<span class="saved-chip" style="background:'+hex+'"></span><code>'+hex+'</code><button type="button" aria-label="Favorilerden kaldır">×</button>';
       row.querySelector(".saved-chip").addEventListener("click",()=>setColor(hex));
       row.querySelector("code").addEventListener("click",()=>setColor(hex));
-      row.querySelector("button").addEventListener("click",()=>{const list=getSaved();list.splice(index,1);localStorage.setItem("omerDeskSavedColors",JSON.stringify(list));renderSaved();});
+      row.querySelector("button").addEventListener("click",()=>{const list=getSaved();list.splice(index,1);if(saveSaved(list))renderSaved();});
       savedList.appendChild(row);
     });
     if(!saved.length)savedList.innerHTML='<span style="font-size:10px;color:#8995AD">Henüz favori rengin yok.</span>';
   }
   document.getElementById("saveColor").addEventListener("click",()=>{
     const saved=getSaved();if(saved.includes(currentHex)){status.textContent="Bu renk zaten favorilerinde.";return;}
-    saved.unshift(currentHex);localStorage.setItem("omerDeskSavedColors",JSON.stringify(saved.slice(0,20)));renderSaved();status.textContent=currentHex+" favorilere eklendi.";
+    saved.unshift(currentHex);if(saveSaved(saved.slice(0,20))){renderSaved();status.textContent=currentHex+" favorilere eklendi.";}
   });
-  document.getElementById("clearSaved").addEventListener("click",()=>{localStorage.removeItem("omerDeskSavedColors");renderSaved();status.textContent="Favori renklerin temizlendi.";});
+  document.getElementById("clearSaved").addEventListener("click",()=>{try{localStorage.removeItem("omerDeskSavedColors");renderSaved();status.textContent="Favori renklerin temizlendi.";}catch{status.textContent="Favoriler temizlenemedi. Tarayıcı depolama iznini kontrol et."}});
   setColor(currentHex);renderSaved();
 });
