@@ -12,6 +12,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const status = document.getElementById("status");
   const photoInput = document.getElementById("photoInput");
   const photoStage = document.getElementById("photoStage");
+  const photoUploadZone = document.getElementById("photoUploadZone");
   const photoCanvas = document.getElementById("photoCanvas");
   const eyedropperHint = document.getElementById("eyedropperHint");
   const photoContext = photoCanvas.getContext("2d", { willReadFrequently: true });
@@ -105,11 +106,14 @@ document.addEventListener("DOMContentLoaded", () => {
       photoContext.clearRect(0, 0, photoCanvas.width, photoCanvas.height);
       photoContext.drawImage(image, 0, 0);
       photoStage.hidden = false;
+      photoUploadZone.hidden = true;
       eyedropperHint.textContent = "Damlalık hazır. Fotoğrafta istediğin noktaya tıkla.";
       URL.revokeObjectURL(loadedPhotoUrl);
       loadedPhotoUrl = null;
     };
     image.onerror = () => {
+      photoUploadZone.hidden = false;
+      photoStage.hidden = true;
       eyedropperHint.textContent = "Fotoğraf açılamadı. Başka bir dosya dene.";
       if (loadedPhotoUrl) URL.revokeObjectURL(loadedPhotoUrl);
       loadedPhotoUrl = null;
