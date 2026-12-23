@@ -29,3 +29,30 @@ footer{margin-top:42px;padding-top:20px;border-top:1px solid var(--border);color
 .photo-stage canvas{display:block;max-width:100%;max-height:420px;width:auto;height:auto;cursor:crosshair;object-fit:contain}
 .eyedropper-hint{font-size:10px;color:var(--muted);margin-top:10px;min-height:14px}
 @media(max-width:520px){.image-eyedropper{padding:12px}.eyedropper-heading{align-items:flex-start;flex-direction:column}.photo-stage{max-height:320px}.photo-stage canvas{max-height:320px}}
+
+/* Photo eyedropper - refined card */
+.image-eyedropper{position:relative;overflow:hidden;margin:25px 0 22px;padding:20px;background:linear-gradient(145deg,#18243b 0%,#111a2d 58%,#10182a 100%);border:1px solid #30415f;border-radius:15px;box-shadow:0 12px 30px #050a161f}
+.image-eyedropper:before{content:"";position:absolute;width:190px;height:190px;right:-95px;top:-115px;border-radius:50%;background:#648cff18;pointer-events:none}
+.eyedropper-topline{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.eyedropper-title{display:flex;align-items:center;gap:12px}
+.eyedropper-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:linear-gradient(145deg,#648cff30,#35c6b420);border:1px solid #648cff50;color:#91adff;font-size:23px}
+.eyedropper-kicker{display:block;color:#7e9dff;font-size:9px;font-weight:800;letter-spacing:1.6px}
+.eyedropper-title h2{margin-top:5px;color:#f1f5ff;font-size:16px;font-weight:700;letter-spacing:-.3px}
+.eyedropper-tag{padding:6px 8px;border:1px solid #ffffff18;border-radius:6px;background:#ffffff08;color:#9eacc5;font-size:8px;font-weight:800;letter-spacing:1px;white-space:nowrap}
+.eyedropper-description{max-width:560px;margin:13px 0 16px;color:#9ba9c2;font-size:11px;line-height:1.7}
+.photo-upload-zone{position:relative;display:flex;min-height:150px;flex-direction:column;align-items:center;justify-content:center;padding:18px;border:1px dashed #52678e;border-radius:12px;background:linear-gradient(135deg,#1b2943aa,#111b2eaa);text-align:center;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.photo-upload-zone:hover{border-color:#7c9bff;background:linear-gradient(135deg,#233657,#17243b);transform:translateY(-1px)}
+.upload-cloud{display:grid;place-items:center;width:34px;height:34px;margin-bottom:9px;border-radius:10px;background:#648cff20;color:#8eacff;font-size:22px;font-weight:500}
+.upload-main{color:#edf2ff;font-size:12px;font-weight:700}
+.upload-sub{margin-top:5px;color:#8190aa;font-size:9px}
+.upload-action{margin-top:12px;padding:8px 13px;border:1px solid #648cff65;border-radius:7px;background:#648cff20;color:#b9cbff;font-size:10px;font-weight:700}
+.photo-stage{width:100%;max-height:430px;margin-top:13px;overflow:auto;border:1px solid #344563;border-radius:10px;background:#080d18}
+.photo-stage[hidden]{display:none}
+.photo-stage-bar{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;padding:9px 11px;background:#111b2d;border-bottom:1px solid #263650}
+.photo-stage-bar>span{display:flex;align-items:center;gap:7px;color:#91a3c2;font-size:8px;font-weight:800;letter-spacing:1.1px}
+.photo-stage-bar i{width:6px;height:6px;border-radius:50%;background:#35c6b4;box-shadow:0 0 8px #35c6b4}
+.photo-stage-bar button{border:0;background:transparent;color:#91adff;font-size:9px;font-weight:700;cursor:pointer}
+.photo-stage canvas{display:block;max-width:100%;max-height:390px;width:auto;height:auto;margin:0 auto;cursor:crosshair}
+.eyedropper-hint{display:flex;align-items:center;gap:8px;min-height:18px;margin-top:11px;color:#8190aa;font-size:9px}
+.hint-dot{width:6px;height:6px;flex:0 0 6px;border-radius:50%;background:#648cff}
+@media(max-width:520px){.image-eyedropper{padding:15px}.eyedropper-tag{font-size:7px}.eyedropper-title h2{font-size:14px}.photo-upload-zone{min-height:140px}}
