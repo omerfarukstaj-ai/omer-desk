@@ -1,0 +1,20 @@
+document.addEventListener("DOMContentLoaded",()=>{
+ const input=document.getElementById("pdfInput"),drop=document.getElementById("dropzone"),list=document.getElementById("fileList"),count=document.getElementById("count"),summary=document.getElementById("summaryCount");
+ const clear=document.getElementById("clearButton"),merge=document.getElementById("mergeButton"),download=document.getElementById("downloadButton"),status=document.getElementById("status");
+ let files=[],mergedBlob=null,busy=false;
+ const size=n=>n<1048576?(n/1024).toFixed(0)+" KB":(n/1048576).toFixed(2)+" MB";
+ function controls(){count.textContent=files.length?files.length+" PDF eklendi":"Henüz dosya eklenmedi";summary.textContent=files.length;clear.disabled=!files.length;merge.disabled=files.length<2||busy;download.disabled=!mergedBlob;}
+ function render(){list.innerHTML="";if(!files.length){list.innerHTML='<div class="empty">Eklediğin PDF dosyaları burada görünecek.</div>';controls();return;}
+ files.forEach((file,index)=>{const row=document.createElement("div");row.className="file-row";row.innerHTML='<span class="pdf-icon">PDF</span><div class="meta"><div class="name" title="'+file.name.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))+'">'+file.name.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))+'</div><div class="sub">'+size(file.size)+'</div></div><div class="order"><button type="button" data-move="-1" aria-label="Yukarı taşı" '+(index===0?'disabled':'')+'>↑</button><button type="button" data-move="1" aria-label="Aşağı taşı" '+(index===files.length-1?'disabled':'')+'>↓</button></div><button class="remove" type="button" aria-label="Dosyayı kaldır">×</button>';
+ row.querySelectorAll("[data-move]").forEach(btn=>btn.addEventListener("click",()=>{const next=index+Number(btn.dataset.move);if(next<0||next>=files.length)return;[files[index],files[next]]=[files[next],files[index]];mergedBlob=null;render();}));
+ row.querySelector(".remove").addEventListener("click",()=>{files.splice(index,1);mergedBlob=null;render();});list.appendChild(row);});controls();}
+ function add(collection){const incoming=Array.from(collection).filter(f=>f.type==="application/pdf"||f.name.toLowerCase().endsWith(".pdf"));if(!incoming.length){status.textContent="Lütfen PDF dosyası seç.";return;}files=files.concat(incoming);mergedBlob=null;status.textContent=incoming.length+" PDF eklendi.";render();input.value="";}
+ input.addEventListener("change",e=>add(e.target.files));["dragenter","dragover"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add("dragover");}));["dragleave","drop"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove("dragover");}));drop.addEventListener("drop",e=>add(e.dataTransfer.files));
+ clear.addEventListener("click",()=>{files=[];mergedBlob=null;status.textContent="";render();});
+ merge.addEventListener("click",async()=>{if(files.length<2||busy)return;if(!window.PDFLib){status.textContent="PDF kütüphanesi yüklenemedi. Sayfayı yenileyip tekrar dene.";return;}busy=true;mergedBlob=null;controls();status.textContent="PDF dosyaları birleştiriliyor...";
+ try{const {PDFDocument}=window.PDFLib;const output=await PDFDocument.create();for(let i=0;i<files.length;i++){status.textContent="İşleniyor: "+(i+1)+" / "+files.length;const bytes=await files[i].arrayBuffer();const source=await PDFDocument.load(bytes);const pages=await output.copyPages(source,source.getPageIndices());pages.forEach(page=>output.addPage(page));}const bytes=await output.save();mergedBlob=new Blob([bytes],{type:"application/pdf"});status.textContent=files.length+" PDF başarıyla birleştirildi.";download.disabled=false;}
+ catch(error){console.error(error);status.textContent="Birleştirme başarısız. Şifre korumalı veya bozuk PDF dosyası olabilir.";}
+ finally{busy=false;controls();}});
+ download.addEventListener("click",()=>{if(!mergedBlob)return;const url=URL.createObjectURL(mergedBlob);const a=document.createElement("a");a.href=url;a.download="omer-desk-birlesik.pdf";a.click();URL.revokeObjectURL(url);});
+ controls();
+});
