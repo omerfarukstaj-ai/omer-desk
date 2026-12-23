@@ -57,8 +57,6 @@ document.addEventListener("DOMContentLoaded", () => {
     status.textContent="Fotoğraf yükleniyor...";
     createImageBitmap(file).then(image=>{
       if(bitmap)bitmap.close();bitmap=image;canvas.width=image.width;canvas.height=image.height;
-      const ratio=Math.min(1,1800/Math.max(image.width,image.height));
-      if(ratio<1){const scaled=document.createElement("canvas");scaled.width=Math.round(image.width*ratio);scaled.height=Math.round(image.height*ratio);const sctx=scaled.getContext("2d");sctx.drawImage(image,0,0,scaled.width,scaled.height);const reduced=new Image();reduced.src=scaled.toDataURL("image/png");reduced.onload=()=>{};}
       selection={x:0,y:0,w:canvas.width,h:canvas.height};draw();
       dropzone.hidden=true;emptyHint.hidden=true;editorToolbar.hidden=false;canvasWrap.hidden=false;canvasHelp.hidden=false;
       ratioSelect.disabled=false;formatSelect.disabled=false;qualityInput.disabled=false;imageInfo.textContent=file.name+" · "+image.width+" × "+image.height+" px";
