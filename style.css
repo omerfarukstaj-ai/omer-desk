@@ -432,3 +432,16 @@ body.light-theme .theme-button {
 body.light-theme .category-card {
     box-shadow: 0 3px 12px #17244208;
 }
+
+
+/* FEATURED TOOL */
+.featured-tool{display:flex;align-items:center;gap:18px;padding:20px 22px;border:1px solid #34496f;border-radius:14px;background:linear-gradient(110deg,#172642,#141c2f 72%);color:var(--text);text-decoration:none;transition:.2s}
+.featured-tool:hover{transform:translateY(-3px);border-color:var(--blue);box-shadow:0 12px 30px #00000025}
+.featured-tool-icon{display:grid;place-items:center;width:48px;height:48px;flex:0 0 48px;border-radius:13px;background:#648cff20;color:var(--blue);font-size:24px}
+.featured-tool-copy{display:flex;flex-direction:column;gap:6px;min-width:0}
+.featured-tool-copy strong{font-size:14px}
+.featured-tool-copy small{color:var(--muted);font-size:11px;line-height:1.5}
+.featured-tool-action{margin-left:auto;color:var(--blue);font-size:11px;white-space:nowrap}
+.featured-tool-action b{margin-left:7px;font-size:17px}
+body.light-theme .featured-tool{background:linear-gradient(110deg,#e7edff,#fff);border-color:#d5dff5}
+@media(max-width:520px){.featured-tool{align-items:flex-start;gap:12px;padding:16px}.featured-tool-action{display:none}}
