@@ -92,11 +92,11 @@ document.addEventListener("DOMContentLoaded", () => {
             if (heading) heading.textContent =
                 currentView === "favorites" ? "Favori araçların" :
                 currentView === "recent" ? "Son kullandığın araçlar" :
-                currentCategory ? labels[currentCategory] + " araçları" : "Öne çıkan araçlar";
+                currentCategory ? labels[currentCategory] + " araçları" : "Tüm araçlar";
             if (tag) tag.textContent =
                 currentView === "favorites" ? "KAYDETTİKLERİN" :
                 currentView === "recent" ? "GEÇMİŞ" :
-                currentCategory ? "KATEGORİ" : "İLK ARACIN HAZIR";
+                currentCategory ? "KATEGORİ" : "ARAÇ KÜTÜPHANESİ";
             const count = featuredSection.querySelector(".tool-count");
             if (count) count.textContent = visibleCount + " ARAÇ";
         }
