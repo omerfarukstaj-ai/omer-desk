@@ -147,6 +147,25 @@ document.addEventListener("DOMContentLoaded", () => {
     updateFavoriteButtons();
     render();
 
+    // Keyboard shortcuts: Ctrl/Cmd+K searches; Escape clears; Alt+1/2/3 switches views.
+    document.addEventListener("keydown", event => {
+        const target = event.target;
+        const typing = target && (target.matches("input, textarea, select") || target.isContentEditable);
+        if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+            event.preventDefault();
+            searchInput?.focus();
+            searchInput?.select();
+        } else if (event.key === "Escape" && document.activeElement === searchInput) {
+            searchInput.value = "";
+            currentQuery = "";
+            render();
+            searchInput.blur();
+        } else if (event.altKey && !event.ctrlKey && !event.metaKey && !typing) {
+            const view = {"1":"home","2":"favorites","3":"recent"}[event.key];
+            if (view) { event.preventDefault(); setView(view); }
+        }
+    });
+
     if (themeButton) {
         const savedTheme = localStorage.getItem("omerDeskTheme");
         if (savedTheme === "light") {
