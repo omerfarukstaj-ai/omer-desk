@@ -77,6 +77,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const matchesView =
                 currentView === "favorites" ? favorites.includes(id) :
                 currentView === "recent" ? recent.includes(id) :
+                currentView === "all-tools" ? true :
                 currentCategory ? tool.dataset.category === currentCategory : true;
             const matchesQuery = !currentQuery || tool.dataset.search.includes(currentQuery);
             const visible = matchesView && matchesQuery;
@@ -88,6 +89,7 @@ document.addEventListener("DOMContentLoaded", () => {
             card.hidden = Boolean(currentQuery) && !text.includes(currentQuery);
         });
         if (featuredSection) {
+            featuredSection.hidden = currentView === "home" && !currentCategory && !currentQuery;
             const heading = featuredSection.querySelector("h2");
             const tag = featuredSection.querySelector(".welcome");
             if (heading) heading.textContent =
@@ -103,7 +105,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
         const noResults = document.getElementById("noToolsMessage");
         if (noResults) noResults.hidden = visibleCount > 0;
-        if (categorySection) categorySection.hidden = currentView !== "home" || Boolean(currentCategory);
+        if (categorySection) categorySection.hidden = currentView !== "home" || Boolean(currentCategory) || Boolean(currentQuery);
     }
 
     function setView(view, category = "") {
@@ -140,7 +142,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }));
 
     if (searchInput) searchInput.addEventListener("input", () => {
-        currentView = "home";
+        currentView = "all-tools";
         currentCategory = "";
         currentQuery = searchInput.value.toLocaleLowerCase("tr").trim();
         menuLinks.forEach(link => link.classList.toggle("active", link.dataset.view === "home"));
