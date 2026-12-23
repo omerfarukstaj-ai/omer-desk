@@ -115,10 +115,8 @@ document.addEventListener("DOMContentLoaded", () => {
             const active = link.dataset.view === view || (category && link.dataset.category === category);
             link.classList.toggle("active", Boolean(active));
         });
-        if (view !== "home" || category) {
-            currentQuery = "";
-            if (searchInput) searchInput.value = "";
-        }
+        currentQuery = "";
+        if (searchInput) searchInput.value = "";
         render();
         if (featuredSection) featuredSection.scrollIntoView({ behavior: "smooth", block: "start" });
     }
@@ -172,7 +170,8 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     if (themeButton) {
-        const savedTheme = localStorage.getItem("omerDeskTheme");
+        let savedTheme = null;
+        try { savedTheme = localStorage.getItem("omerDeskTheme"); } catch {}
         if (savedTheme === "light") {
             document.body.classList.add("light-theme");
             themeButton.textContent = "☾";
@@ -180,7 +179,7 @@ document.addEventListener("DOMContentLoaded", () => {
         themeButton.addEventListener("click", () => {
             document.body.classList.toggle("light-theme");
             const isLight = document.body.classList.contains("light-theme");
-            localStorage.setItem("omerDeskTheme", isLight ? "light" : "dark");
+            try { localStorage.setItem("omerDeskTheme", isLight ? "light" : "dark"); } catch {}
             themeButton.textContent = isLight ? "☾" : "☼";
         });
     }
