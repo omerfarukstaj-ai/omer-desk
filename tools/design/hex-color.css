@@ -18,3 +18,14 @@ button,input{font:inherit}.page-shell{width:min(1360px,100%);margin:auto;padding
 .contrast-box{border-top:1px solid var(--border);margin-top:20px;padding-top:18px}.contrast-sample{margin-top:10px;border-radius:9px;padding:15px;display:flex;flex-direction:column;gap:6px}.contrast-sample strong{font-size:14px}.contrast-sample small{font-size:10px}.contrast-score{color:var(--muted);font-size:10px;margin-top:8px}.status{font-size:10px;color:var(--cyan);min-height:16px;margin-top:12px}
 footer{margin-top:42px;padding-top:20px;border-top:1px solid var(--border);color:#68758f;font-size:10px}
 @media(max-width:850px){.color-workspace{grid-template-columns:1fr}}@media(max-width:520px){.page-shell{padding:18px 15px}.intro{padding:32px 0 22px}.main-card,.side-card{padding:15px}.palette-grid{gap:5px}.swatch-color{height:55px}.value-card strong{font-size:10px}}
+
+.image-eyedropper{margin:22px 0 20px;padding:16px;background:var(--panel2);border:1px solid var(--border);border-radius:12px}
+.eyedropper-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.eyedropper-heading h2{font-size:16px;margin-top:6px}
+.image-eyedropper>p{color:var(--muted);font-size:11px;line-height:1.6;margin:10px 0 13px}
+.upload-button{display:inline-flex;align-items:center;justify-content:center;padding:10px 13px;background:#263a61;color:#e6edff;border-radius:8px;font-size:10px;font-weight:700;cursor:pointer;white-space:nowrap}
+.upload-button:hover{background:#345184}
+.photo-stage{width:100%;max-height:420px;overflow:auto;display:flex;justify-content:center;align-items:center;background:#080d18;border:1px solid var(--border);border-radius:9px}
+.photo-stage canvas{display:block;max-width:100%;max-height:420px;width:auto;height:auto;cursor:crosshair;object-fit:contain}
+.eyedropper-hint{font-size:10px;color:var(--muted);margin-top:10px;min-height:14px}
+@media(max-width:520px){.image-eyedropper{padding:12px}.eyedropper-heading{align-items:flex-start;flex-direction:column}.photo-stage{max-height:320px}.photo-stage canvas{max-height:320px}}
