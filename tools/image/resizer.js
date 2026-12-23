@@ -16,6 +16,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   let files = [];
   let results = [];
+  let previewUrls = [];
 
   const formatName = type => type === "image/png" ? "png" : type === "image/webp" ? "webp" : "jpg";
   const readableSize = bytes => bytes < 1024 * 1024
@@ -30,6 +31,8 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function renderFiles() {
+    previewUrls.forEach(url => URL.revokeObjectURL(url));
+    previewUrls = [];
     fileList.innerHTML = "";
     if (!files.length) {
       fileList.innerHTML = '<div class="empty-state">Yüklediğin fotoğraflar burada görünecek.</div>';
@@ -41,6 +44,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const item = document.createElement("div");
       item.className = "file-item";
       const imageUrl = URL.createObjectURL(file);
+      previewUrls.push(imageUrl);
       item.innerHTML = `
         <img class="file-thumb" src="${imageUrl}" alt="">
         <div class="file-meta">
@@ -185,7 +189,7 @@ document.addEventListener("DOMContentLoaded", () => {
       link.href = url;
       link.download = "omer-desk-fotograflar.zip";
       link.click();
-      URL.revokeObjectURL(url);
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
       status.textContent = "İndirme başlatıldı.";
     } catch (error) {
       console.error(error);
