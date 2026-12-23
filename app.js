@@ -145,7 +145,7 @@ document.addEventListener("DOMContentLoaded", () => {
         currentView = "all-tools";
         currentCategory = "";
         currentQuery = searchInput.value.toLocaleLowerCase("tr").trim();
-        menuLinks.forEach(link => link.classList.toggle("active", link.dataset.view === "home"));
+        menuLinks.forEach(link => link.classList.toggle("active", link.dataset.view === "all-tools"));
         render();
     });
 
