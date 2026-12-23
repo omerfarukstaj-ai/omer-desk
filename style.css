@@ -478,3 +478,9 @@ body.light-theme .featured-tool{background:linear-gradient(110deg,#e7edff,#fff);
 body.light-theme .favorite-toggle { background: #ffffffcc; color: #68758f; }
 body.light-theme .favorite-toggle.is-favorite { color: #b8860b; }
 @media(max-width:520px) { .featured-tool { padding-right: 58px; } .favorite-toggle { right: 12px; } }
+
+
+/* Hidden tools must stay hidden despite featured-card display rules. */
+.featured-section > a.featured-tool[hidden] {
+    display: none !important;
+}
