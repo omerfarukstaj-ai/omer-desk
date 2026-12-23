@@ -121,13 +121,15 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     menuLinks.forEach(link => link.addEventListener("click", event => {
-        event.preventDefault();
         if (link.dataset.view) {
+            event.preventDefault();
             setView(link.dataset.view);
             if (link.dataset.view === "home") window.scrollTo({ top: 0, behavior: "smooth" });
         } else if (link.dataset.category) {
+            event.preventDefault();
             setView("category", link.dataset.category);
         }
+        // Links without an in-page view/category action keep their normal href navigation.
     }));
 
     categoryCards.forEach(card => card.addEventListener("click", () => {
